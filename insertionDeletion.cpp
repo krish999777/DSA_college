@@ -13,7 +13,7 @@ int main(){
     }
     int flag=1;
     while(flag){
-        cout<<"Enter 1 for insertion 2 for deletion and 3 for search 4 for display and anything else to exit"<<endl;
+        cout<<"Enter 1 for insertion 2 for deletion and 3 for search 4 for push and 5 for pop 6 for display and anything else to exit"<<endl;
         int choice;
         cin>>choice;
         switch(choice){
@@ -145,7 +145,24 @@ int main(){
             }
             break;
             }
-        case 4:
+        case 4:{
+            cout<<"Enter number to push"<<endl;
+            int num;
+            cin>>num;
+            if(n>=50){
+                cout<<"Overflow, pop or delete an element first"<<endl;
+            }
+            ar[n]=num;
+            n++;
+            break;
+        }
+        case 5:{
+            int num=ar[n-1];
+            n--;
+            cout<<"Popped number is "<<num<<endl;
+            break;
+        }
+        case 6:
             cout<<"[";
             for(int i=0;i<n;i++){
                 cout<<ar[i]<<",";
