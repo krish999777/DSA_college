@@ -31,6 +31,98 @@ public:
         return n;
     }
 };
+class Queue{
+    int ar[50];
+    int f,r;
+public:
+    Queue(){
+        f=-1,r=-1;
+    }
+    void insertQueue(int num){
+        if((f==0&&r==49)||r==f-1){
+            cout<<"Overflow"<<endl;
+            return;
+        }
+        if(f==-1){
+            f=0;
+            r=0;
+        }
+        else if(r==49){
+            r=0;
+        }else{
+            r++;
+        }
+        ar[r]=num;
+    }
+    int deleteQueue(){
+        if(f==-1){
+            cout<<"Underflow"<<endl;
+            return -1;
+        }
+        int num=ar[f];
+        if(f==r+1||(r==0&&f==49)){
+            f=-1;
+            r=-1;
+        }
+        else if(f==49){
+            f=0;
+        }else{
+            f++;
+        }
+        return num;
+    }
+    void print(){
+        int i=f;
+        if(f==-1){
+            cout<<"[]"<<endl;
+            return;
+        }
+
+        cout<<"[";
+        while(true){
+            cout<<ar[i]<<",";
+            if(i==r){
+                break;
+            }
+            if(i==49){
+                i=0;
+            }else{
+                i++;
+            }
+        }
+        cout<<"]"<<endl;
+    }
+};
+class IntStack{
+    int ar[50];
+    int n;
+public:
+    IntStack(){
+        n=0;
+    }
+    void push(char a){
+        if(n==50){
+            cout<<"Overflow"<<endl;
+            return;
+        }
+        ar[n]=a;
+        n++;
+    }
+    char pop(){
+        if(n==0){
+            cout<<"Underflow"<<endl;
+            return ' ';
+        }
+        n--;
+        return ar[n];
+    }
+    char peek(){
+        return ar[n-1];
+    }
+    int length(){
+        return n;
+    }
+};
 char op[]={'^','*','/','+','-'};
 int opPrec[]={1,2,2,3,3};
 int isOperator(char a){
@@ -64,7 +156,7 @@ int main(){
     }
     int flag=1;
     while(flag){
-        cout<<"Enter 1 for insertion 2 for deletion and 3 for search 4 for push and 5 for pop 6 for infix to postfix 7 for display and anything else to exit"<<endl;
+        cout<<"Enter 1 for insertion 2 for deletion and 3 for search 4 for push and 5 for pop 6 for infix to postfix 7 for queue and 8 for display and anything else to exit"<<endl;
         int choice;
         cin>>choice;
         switch(choice){
@@ -268,11 +360,74 @@ int main(){
                 postfix+=s.pop();
             }
             cout<<"Postfix="<<postfix<<endl;
-
+            IntStack s2;
+            for(int i=0;i<postfix.length();i++){
+                char item=postfix[i];
+                int isOp=isOperator(item);
+                if(isOp){
+                    int num1=s2.pop();
+                    int num2=s2.pop();
+                    int result;
+                    if(item=='+'){
+                        result=num2+num1;
+                    }else if(item=='-'){
+                        result=num2-num1;
+                    }else if(item=='*'){
+                        result=num2*num1;
+                    }else if(item=='/'){
+                        result=num2/num1;
+                    }else if(item=='^'){
+                        result=1;
+                        for(int i=0;i<num1;i++){
+                            result=result*num2;
+                        }
+                    }else{
+                        cout<<"Error"<<endl;
+                        break;
+                    }
+                    char push=result;
+                    cout<<"pushed item="<<push<<endl;
+                    s2.push(push);
+                }else{
+                    s2.push(item-'0');
+                }
+            }
+            int result=s2.pop();
+            cout<<"Result="<<result<<endl;
 
             break;
         }
-        case 7:
+        case 7:{
+            Queue q;
+            int choice2;
+            int flag2=1;
+            while(flag2==1){
+                cout<<"Enter 1 for inserting in queue,2 for deleting and 3 for view, anything else for exit"<<endl;
+                cin>>choice2;
+                switch(choice2){
+                    case 1:{
+                        int num;
+                        cout<<"Enter number to insert in queue"<<endl;
+                        cin>>num;
+                        q.insertQueue(num);
+                        break;
+                    }case 2:{
+                        int num=q.deleteQueue();
+                        cout<<"Deleted element="<<num<<endl;
+                        break;
+                    }case 3:{
+                        q.print();
+                        break;
+                    }default:{
+                        flag2=0;
+                        break;
+                    }
+                }
+            }
+
+            break;
+        }
+        case 8:
             cout<<"[";
             for(int i=0;i<n;i++){
                 cout<<ar[i]<<",";
