@@ -156,7 +156,7 @@ int main(){
     }
     int flag=1;
     while(flag){
-        cout<<"Enter 1 for insertion 2 for deletion and 3 for search 4 for push and 5 for pop 6 for infix to postfix 7 for queue and 8 for display and anything else to exit"<<endl;
+        cout<<"Enter 1 for insertion 2 for deletion and 3 for search 4 for push and 5 for pop 6 for infix to postfix 7 for queue and 8 for display and 9 for insertion sort 10 for selection sort anything else to exit"<<endl;
         int choice;
         cin>>choice;
         switch(choice){
@@ -434,6 +434,43 @@ int main(){
             }
             cout<<"]"<<endl;
             break;
+        case 9:{
+            int k=1;
+            if(n==1||n==0){
+                cout<<"Only "<<n<<" element, already sorted"<<endl;
+                break;
+            }
+            while(k<n){
+                int pivot=ar[k];
+                int i=k-1;
+                while(i>=0){
+                    if(ar[i]>pivot){
+                        ar[i+1]=ar[i];
+
+                    }else{
+                        break;
+                    }
+                    i--;
+                }
+                ar[i+1]=pivot;
+                k++;
+            }
+            break;
+        }
+        case 10:{
+            for(int i=0;i<n-1;i++){
+                int minIndex=i;
+                for(int j=i+1;j<n;j++){
+                    if(ar[minIndex]>ar[j]){
+                        minIndex=j;
+                    }
+                }
+                int temp=ar[i];
+                ar[i]=ar[minIndex];
+                ar[minIndex]=temp;
+            }
+            break;
+        }
         default:
             flag=0;
             break;
